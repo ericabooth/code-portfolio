@@ -8,4 +8,4 @@ It lists the Stata packages, Python tools, and research materials I have made pu
 - `gallery/` and `thumbs/` hold its images.
 - `galleries/mergemap/` and `galleries/surveymap/` are longer walkthroughs of two packages.
 
-The book that uses many of these packages, *Applied Program Evaluation Using Stata* by Eric A. Booth and Elizabeth Teas, has [its own website](https://ericabooth.github.io/applied-evaluation-stata/).
+*Applied Program Evaluation Using Stata*, by Eric A. Booth and Elizabeth Teas, uses many of these packages and has [its own website](https://ericabooth.github.io/applied-evaluation-stata/).
