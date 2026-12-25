@@ -13,7 +13,8 @@
       --gold:#8a6a1f;--goldbg:#fdf8ed;--goldln:#eee0c2;
       --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);
-      max-width:1000px;margin:0 auto;padding:2px 2px 26px;line-height:1.5;-webkit-font-smoothing:antialiased}
+      max-width:1000px;margin:0 auto;padding:14px 2px 26px;line-height:1.5;-webkit-font-smoothing:antialiased}
+    @media (max-width:1040px){#eab-code{padding-left:14px;padding-right:14px}}
     #eab-code *{box-sizing:border-box}
 
     /* ---- masthead ---- */
@@ -41,9 +42,9 @@
     #eab-code .chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
 
     /* ---- cards ---- */
-    #eab-code .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:12px;align-items:start}
+    #eab-code .grid{columns:3 272px;column-gap:12px}
     #eab-code .card{border:1px solid var(--line);border-radius:10px;padding:13px 14px 12px;background:var(--bg);
-      display:flex;flex-direction:column;transition:.14s}
+      display:flex;flex-direction:column;transition:.14s;margin:0 0 12px;break-inside:avoid}
     #eab-code .card:hover{border-color:#ccd4d9;box-shadow:0 2px 10px rgba(20,30,40,.05)}
     #eab-code .card h3{margin:0 0 3px;font-size:13.5px;font-weight:700;line-height:1.3;letter-spacing:-.01em}
     #eab-code .card .sol{margin:0 0 8px;font-size:12px;color:var(--mut);line-height:1.45}
@@ -69,14 +70,15 @@
     /* ---- works in progress ---- */
     #eab-code .co{display:inline-flex;align-items:center;font-size:8.5px;font-weight:700;letter-spacing:.04em;
       padding:0 4px;border-radius:4px;color:#5c6470;background:#f2f4f6;border:1px solid #e0e4e8}
-    #eab-code .card.wip{grid-column:1/-1;border-style:dashed;background:#fffdf8}
+    #eab-code .card.wip{column-span:all;border-style:dashed;background:#fffdf8}
     #eab-code .card.wip .pill,#eab-code .card.wip .cmd{background:#fff}
-    #eab-code .wipgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:10px;margin:5px 0 2px}
+    #eab-code .wipgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;margin:5px 0 2px}
     #eab-code .wipcard{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);
       border-radius:8px;overflow:hidden;background:#fff;transition:.14s}
     #eab-code .wipcard:hover{border-color:var(--acc);box-shadow:0 2px 10px rgba(20,30,40,.07)}
-    #eab-code .wipcard img{display:block;width:100%;height:130px;object-fit:cover;object-position:left top;
+    #eab-code .wipcard img{display:block;width:100%;height:auto;aspect-ratio:680/277;object-fit:cover;object-position:left top;
       background:#fff;border-bottom:1px solid var(--line)}
+    #eab-code .wipcard img.whole{object-fit:contain;object-position:center}
     #eab-code .wipcap{font-size:11.5px;color:var(--mut);padding:7px 9px 9px;line-height:1.4}
     #eab-code .wipcap b{color:var(--ink)}
     #eab-code .wiplist{list-style:none;margin:4px 0 2px;padding:0;display:grid;
@@ -99,7 +101,7 @@
       #eab-code .stats div{text-align:left}
     }
     /* ---------- output gallery (a sample of the index above) ---------- */
-    #eab-code .card.gx{grid-column:1/-1;background:var(--soft);padding-bottom:0;overflow:hidden}
+    #eab-code .card.gx{column-span:all;margin-top:12px;background:var(--soft);padding-bottom:0;overflow:hidden}
     #eab-code .gx-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
     #eab-code .gx-head h3{margin:0 0 4px}
     #eab-code .gx-head .sol{margin:0;max-width:64ch}
@@ -113,6 +115,7 @@
 
     #eab-code .gx-rail{display:flex;gap:6px;overflow-x:auto;margin:12px 0 0;padding:0 0 2px;scrollbar-width:none}
     #eab-code .gx-rail::-webkit-scrollbar{display:none}
+    @media (min-width:721px){#eab-code .gx-rail{flex-wrap:wrap}}
     #eab-code .gx-tab{flex:none;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--mut);
       font:600 12px/1 inherit;font-family:inherit;padding:6px 10px;border-radius:999px;transition:.15s;white-space:nowrap}
     #eab-code .gx-tab:hover{border-color:var(--acc);color:var(--acc)}
@@ -180,7 +183,7 @@
   <div class="grid">
     <div class="card" data-c="viz">
       <h3>Publish dashboards, charts &amp; maps from Stata</h3>
-      <p class="sol">Publish interactive HTML/JS pages — charts, dashboards, tables, and maps — straight from a Stata do-file.</p>
+      <p class="sol">Publish interactive HTML/JS pages (charts, dashboards, tables, and maps) from a Stata do-file.</p>
       <div class="lbl">Code</div>
       <div class="links">
         <span class="pkg"><a class="cmd" title="Self-contained interactive HTML dashboards with tiles, tabs, filters, tables, and CSV or PNG export, built from a do-file." href="https://github.com/ericabooth/dashboardbuilder-stata-public" target="_blank" rel="noopener">dashboardbuilder</a><a class="ssc" title="ssc install dashboardbuilder" href="https://ideas.repec.org/c/boc/bocode/s459841.html" target="_blank" rel="noopener">ssc</a></span>
@@ -190,7 +193,7 @@
         <span class="pkg"><a class="cmd" title="Stamp a logo or PNG onto a Stata graph." href="https://github.com/ericabooth/addlogo-stata-public" target="_blank" rel="noopener">addlogo</a><a class="ssc" title="ssc install addlogo" href="https://ideas.repec.org/c/boc/bocode/s459845.html" target="_blank" rel="noopener">ssc</a></span>
         <span class="pkg"><a class="cmd" title="Plots of summary statistics, including by category; a wrapper for graph bar/hbar/dot. Joint with Nicholas J. Cox." href="https://ideas.repec.org/c/boc/bocode/s457248.html" target="_blank" rel="noopener">statplot</a><a class="ssc" title="ssc install statplot" href="https://ideas.repec.org/c/boc/bocode/s457248.html" target="_blank" rel="noopener">ssc</a><span class="co" title="Joint with Nicholas J. Cox">w/ Cox</span></span>
         <span class="pkg"><a class="cmd" title="Publication-style Stata graphs: direct end labels, point labels with leader lines, callouts, braces and brackets placed by a layout step, a matching scheme, a matplotlib render, and a reproducible label-placement benchmark against mlabel(), labrepel, adjustText and ggrepel." href="https://github.com/ericabooth/gpolish-stata-public" target="_blank" rel="noopener">gpolish</a></span>
-        <span class="pkg"><a class="cmd" title="Interactive small-multiple sparkline maps and charts for Stata (a Texas 2036 tool)." href="https://github.com/ericabooth/sparkta2-stata-public" target="_blank" rel="noopener">sparkta2</a><span class="tx" title="A Texas 2036 contribution">TX2036</span></span>
+        <span class="pkg"><a class="cmd" title="Interactive maps and charts from Stata data, each saved as one HTML file (a Texas 2036 tool)." href="https://github.com/ericabooth/sparkta2-stata-public" target="_blank" rel="noopener">sparkta2</a><span class="tx" title="A Texas 2036 contribution">TX2036</span></span>
       </div>
       <div class="lbl">Live demos</div>
       <div class="links">
@@ -216,7 +219,7 @@
         <span class="pkg"><a class="cmd" title="Run Google&#39;s Gemini LLM from the Stata command line through the Gemini CLI." href="https://github.com/ericabooth/Gemini-stata" target="_blank" rel="noopener">gemini</a><a class="ssc" title="ssc install gemini" href="https://ideas.repec.org/c/boc/bocode/s459838.html" target="_blank" rel="noopener">ssc</a></span>
         <span class="pkg"><a class="cmd" title="Import R data files (.Rdata, .rda, .rds) into Stata." href="https://github.com/ericabooth/importR-stata" target="_blank" rel="noopener">importr</a><a class="ssc" title="ssc install importr" href="https://ideas.repec.org/c/boc/bocode/s459835.html" target="_blank" rel="noopener">ssc</a></span>
         <span class="pkg"><a class="cmd" title="Convert one file or a whole folder tree of CSV, text, and Excel files to Stata datasets." href="https://github.com/ericabooth/convertanything-stata-public" target="_blank" rel="noopener">convertanything</a><a class="ssc" title="ssc install convertanything" href="https://ideas.repec.org/c/boc/bocode/s459842.html" target="_blank" rel="noopener">ssc</a></span>
-        <span class="pkg"><a class="cmd" title="Open any text file for editing from the Stata command line." href="https://github.com/ericabooth/EditAnything-stata-public" target="_blank" rel="noopener">editanything</a><a class="ssc" title="ssc install editanything" href="https://ideas.repec.org/c/boc/bocode/s459839.html" target="_blank" rel="noopener">ssc</a></span>
+        <span class="pkg"><a class="cmd" title="Open any text file for editing from the Stata command line." href="https://github.com/ericabooth/EditAnything-stata-public" target="_blank" rel="noopener">editanything</a><a class="ssc" title="ssc install editanything" href="https://ideas.repec.org/c/boc/bocode/s459839.html" target="_blank" rel="noopener">ssc</a><span class="co" title="Joint with Elizabeth Teas">w/ Teas</span></span>
       </div>
     </div>
 
@@ -239,23 +242,23 @@
       <div class="lbl">Match &amp; validate</div>
       <div class="links">
         <span class="pkg"><a class="cmd" title="Near(est) / fuzzy merge in Stata." href="https://github.com/ericabooth/Nearmrg-stata" target="_blank" rel="noopener">nearmrg</a><a class="ssc" title="ssc install nearmrg" href="https://ideas.repec.org/c/boc/bocode/s459834.html" target="_blank" rel="noopener">ssc</a></span>
-        <span class="pkg"><a class="cmd" title="Validate and clean email addresses from open-ended survey items." href="https://github.com/ericabooth/ValidEmail-stata" target="_blank" rel="noopener">validemail</a><a class="ssc" title="ssc install validemail" href="https://ideas.repec.org/c/boc/bocode/s459827.html" target="_blank" rel="noopener">ssc</a></span>
+        <span class="pkg"><a class="cmd" title="Validate email addresses, for example from open-ended survey items." href="https://github.com/ericabooth/ValidEmail-stata" target="_blank" rel="noopener">validemail</a><a class="ssc" title="ssc install validemail" href="https://ideas.repec.org/c/boc/bocode/s459827.html" target="_blank" rel="noopener">ssc</a></span>
         <span class="pkg"><a class="cmd" title="Turn data in memory into reproducible -input- code." href="https://github.com/ericabooth/Writeinput-Stata" target="_blank" rel="noopener">writeinput</a><a class="ssc" title="ssc install writeinput" href="https://ideas.repec.org/c/boc/bocode/s459825.html" target="_blank" rel="noopener">ssc</a></span>
         <span class="pkg"><a class="cmd" title="Plant one fault at a time in a do-file, an ado-file or a dataset, and see which ones your checks catch." href="https://github.com/ericabooth/tripcheck-stata-public" target="_blank" rel="noopener">tripcheck</a></span>
         <span class="pkg"><a class="cmd" title="Checks for LLM drift: compares new LLM answers and results with a saved reference dataset a person checked, and stops the do-file when they change, such as after a new LLM release." href="https://github.com/ericabooth/driftcheck-stata-public" target="_blank" rel="noopener">driftcheck</a></span>
       </div>
       <div class="lbl">Reshape &amp; combine</div>
       <div class="links">
-        <span class="pkg"><a class="cmd" title="Append, merge, or joinby — or convert — every file in a directory, with a year-harmonization layer." href="https://github.com/ericabooth/combineall-stata-public" target="_blank" rel="noopener">combineall</a><a class="ssc" title="ssc install combineall" href="https://ideas.repec.org/c/boc/bocode/s459843.html" target="_blank" rel="noopener">ssc</a></span>
-        <span class="pkg"><a class="cmd" title="Recursive / auto reshape syntax builder — a dry-run advisor." href="https://github.com/ericabooth/reshapehelper-stata-public" target="_blank" rel="noopener">reshapehelper</a><a class="ssc" title="ssc install reshapehelper" href="https://ideas.repec.org/c/boc/bocode/s459831.html" target="_blank" rel="noopener">ssc</a></span>
+        <span class="pkg"><a class="cmd" title="Append, merge, joinby, or convert every file in a directory, with a year-harmonization layer." href="https://github.com/ericabooth/combineall-stata-public" target="_blank" rel="noopener">combineall</a><a class="ssc" title="ssc install combineall" href="https://ideas.repec.org/c/boc/bocode/s459843.html" target="_blank" rel="noopener">ssc</a><span class="co" title="Joint with Elizabeth Teas">w/ Teas</span></span>
+        <span class="pkg"><a class="cmd" title="Diagnoses the data in memory and suggests the reshape command to run, before anything is reshaped." href="https://github.com/ericabooth/reshapehelper-stata-public" target="_blank" rel="noopener">reshapehelper</a><a class="ssc" title="ssc install reshapehelper" href="https://ideas.repec.org/c/boc/bocode/s459831.html" target="_blank" rel="noopener">ssc</a></span>
         <span class="pkg"><a class="cmd" title="Recombine dummy / indicator variables back into one categorical variable." href="https://github.com/ericabooth/undummy-stata-public" target="_blank" rel="noopener">undummy</a></span>
-        <span class="pkg"><a class="cmd" title="Map every merge, append and join across a set of do-files &mdash; scan, run, draw." href="https://github.com/ericabooth/mergemap-stata-public" target="_blank" rel="noopener">mergemap</a><a class="ssc" title="ssc install mergemap" href="https://ideas.repec.org/c/boc/bocode/s460060.html" target="_blank" rel="noopener">ssc</a><a class="pill demo" title="Every mergemap output from one fake pipeline" href="galleries/mergemap/" target="_blank" rel="noopener">Gallery &#8599;</a></span>
+        <span class="pkg"><a class="cmd" title="Map every merge, append and join across a set of do-files (scan, run, draw)." href="https://github.com/ericabooth/mergemap-stata-public" target="_blank" rel="noopener">mergemap</a><a class="ssc" title="ssc install mergemap" href="https://ideas.repec.org/c/boc/bocode/s460060.html" target="_blank" rel="noopener">ssc</a><a class="pill demo" title="Every mergemap output from one fake pipeline" href="galleries/mergemap/" target="_blank" rel="noopener">Gallery &#8599;</a></span>
       </div>
       <div class="lbl">Document &amp; trace</div>
       <div class="links">
-        <span class="pkg"><a class="cmd" title="Enhanced, over-time-ready codebook generator — a modern descsave." href="https://github.com/ericabooth/datadictionary-stata-public" target="_blank" rel="noopener">datadictionary</a><a class="ssc" title="ssc install datadictionary" href="https://ideas.repec.org/c/boc/bocode/s459840.html" target="_blank" rel="noopener">ssc</a></span>
+        <span class="pkg"><a class="cmd" title="Excel codebook with one row per variable, for one file or several survey waves; a modern descsave." href="https://github.com/ericabooth/datadictionary-stata-public" target="_blank" rel="noopener">datadictionary</a><a class="ssc" title="ssc install datadictionary" href="https://ideas.repec.org/c/boc/bocode/s459840.html" target="_blank" rel="noopener">ssc</a><span class="co" title="Joint with Elizabeth Teas">w/ Teas</span></span>
         <span class="pkg"><a class="cmd" title="Apply variable labels from a two-column (Variable, Label) crosswalk." href="https://github.com/ericabooth/applyvarlabels-stata-public" target="_blank" rel="noopener">applyvarlabels</a><a class="ssc" title="ssc install applyvarlabels" href="https://ideas.repec.org/c/boc/bocode/s459844.html" target="_blank" rel="noopener">ssc</a></span>
-        <span class="pkg"><a class="cmd" title="Stamp variables with source lineage and search that provenance later." href="https://github.com/ericabooth/srctag-stata-public" target="_blank" rel="noopener">srctag</a><a class="ssc" title="ssc install srctag" href="https://ideas.repec.org/c/boc/bocode/s460043.html" target="_blank" rel="noopener">ssc</a></span>
+        <span class="pkg"><a class="cmd" title="Stamp variables with source lineage and search that provenance later." href="https://github.com/ericabooth/srctag-stata-public" target="_blank" rel="noopener">srctag</a><a class="ssc" title="ssc install srctag" href="https://ideas.repec.org/c/boc/bocode/s460043.html" target="_blank" rel="noopener">ssc</a><span class="co" title="Joint with Elizabeth Teas">w/ Teas</span></span>
         <span class="pkg"><a class="cmd" title="Rebuild a cross-wave survey codebook from a long-format crosswalk." href="https://github.com/ericabooth/cxchangelog-stata-public" target="_blank" rel="noopener">cxchangelog</a></span>
         <span class="pkg"><a class="cmd" title="Map how respondents moved through a survey, separating answers, refusals, and skip-logic skips." href="https://github.com/ericabooth/surveymap-stata-public" target="_blank" rel="noopener">surveymap</a><a class="ssc" title="ssc install surveymap" href="https://ideas.repec.org/c/boc/bocode/s460030.html" target="_blank" rel="noopener">ssc</a><a class="pill demo" title="Every surveymap output from one fake survey" href="galleries/surveymap/" target="_blank" rel="noopener">Gallery &#8599;</a></span>
       </div>
@@ -263,7 +266,7 @@
       <div class="links">
         <a class="cmd" title="k-anonymity re-identification scan over quasi-identifiers." href="https://github.com/ericabooth/riskscan-stata-public" target="_blank" rel="noopener">riskscan</a>
         <a class="cmd" title="Primary and complementary small-cell suppression for public-release tables." href="https://github.com/ericabooth/suppress-stata-public" target="_blank" rel="noopener">suppress</a>
-        <a class="cmd" title="Rank-preserving synthetic stand-in datasets for safe collaboration." href="https://github.com/ericabooth/synthgen-stata-public" target="_blank" rel="noopener">synthgen</a>
+        <span class="pkg"><a class="cmd" title="Rank-preserving synthetic stand-in datasets for safe collaboration." href="https://github.com/ericabooth/synthgen-stata-public" target="_blank" rel="noopener">synthgen</a><span class="co" title="Joint with Elizabeth Teas">w/ Teas</span></span>
         <span class="pkg"><a class="cmd" title="Build portable, archive-ready copies of a dataset for Stata, R and Python in one step." href="https://github.com/ericabooth/datadeposit" target="_blank" rel="noopener">datadeposit</a></span>
       </div>
       <div class="lbl">Format &amp; utilities</div>
@@ -276,7 +279,7 @@
 
     <div class="card" data-c="policy">
       <h3>Estimate, model &amp; replicate research</h3>
-      <p class="sol">Estimation and inference tools for evaluation work — matching, shrinkage, multilevel R-squared, simulation, conformal and nonparametric methods — plus applied research and replication materials.</p>
+      <p class="sol">Estimation and inference tools for evaluation work (matching, shrinkage, multilevel R-squared, simulation, conformal and nonparametric methods), with applied research and replication materials.</p>
       <div class="lbl">Estimation &amp; inference</div>
       <div class="links">
         <a class="cmd" title="Empirical-Bayes shrinkage for noisy, small-denominator rates, with the reliability, Adams comparison and benchmark probabilities from our 2026 HSORM paper." href="https://github.com/ericabooth/rateshrink-stata-public" target="_blank" rel="noopener">rateshrink</a>
@@ -300,7 +303,7 @@
       <p class="sol">Scaffold and back up whole analysis projects, install what a do-file needs, generate timesheets, auto-build multicam video timelines, and convert documents.</p>
       <div class="lbl">Set up &amp; maintain projects</div>
       <div class="links">
-        <span class="pkg"><a class="cmd" title="Scaffold a data-analysis project folder with a numbered do-file pipeline." href="https://github.com/ericabooth/projectbuilder-stata-public" target="_blank" rel="noopener">projectbuilder</a><a class="ssc" title="ssc install projectbuilder" href="https://ideas.repec.org/c/boc/bocode/s459832.html" target="_blank" rel="noopener">ssc</a></span>
+        <span class="pkg"><a class="cmd" title="Scaffold a data-analysis project folder with a numbered do-file pipeline." href="https://github.com/ericabooth/projectbuilder-stata-public" target="_blank" rel="noopener">projectbuilder</a><a class="ssc" title="ssc install projectbuilder" href="https://ideas.repec.org/c/boc/bocode/s459832.html" target="_blank" rel="noopener">ssc</a><span class="co" title="Joint with Elizabeth Teas">w/ Teas</span></span>
         <span class="pkg"><a class="cmd" title="Zip up a project folder, subfolders included, natively in Stata." href="https://github.com/ericabooth/projectbackup-stata-public" target="_blank" rel="noopener">projectbackup</a><a class="ssc" title="ssc install projectbackup" href="https://ideas.repec.org/c/boc/bocode/s459833.html" target="_blank" rel="noopener">ssc</a></span>
         <span class="pkg"><a class="cmd" title="Find, verify, and install every user-written package a do-file needs." href="https://github.com/ericabooth/usepackage-stata-public" target="_blank" rel="noopener">usepackage</a><a class="ssc" title="ssc install usepackage" href="https://ideas.repec.org/c/boc/bocode/s459828.html" target="_blank" rel="noopener">ssc</a></span>
         <span class="pkg"><a class="cmd" title="Unabbreviate a global macro list." href="https://ideas.repec.org/c/boc/bocode/s457278.html" target="_blank" rel="noopener">mac_unab</a><a class="ssc" title="ssc install mac_unab" href="https://ideas.repec.org/c/boc/bocode/s457278.html" target="_blank" rel="noopener">ssc</a></span>
@@ -363,23 +366,23 @@
       <div class="gx-strip" id="gx-strip" tabindex="0" aria-label="Gallery of package outputs; use the left and right arrow keys">
       <article class="gx-slide" id="gx-s0" role="tabpanel" aria-label="mergemap">
         <a class="gx-shot" href="gallery/mergemap-run.png" target="_blank" rel="noopener" title="Open the full-size image">
-          <img src="gallery/mergemap-run.png" alt="A mergemap run-mode diagram: two rows of boxes, one per do-file, tracing raw CPS files through an append, an m:1 county merge showing 209,101 matched and 99.7% master coverage, a drop that removed 6,519 rows, a collapse, and a saved county panel.">
+          <img src="gallery/mergemap-run-top.png" alt="The first two do-files of a mergemap run-mode map. Raw CPS files pass through an append, an m:1 county merge showing 209,101 matched and 99.7 percent master coverage, a drop that removed 6,519 rows, and a collapse. A participants file is then cleared of duplicates and merged with its visits.">
         </a>
         <div class="gx-txt">
           <div class="gx-pkg">mergemap</div>
           <h3>What each join did to the row count</h3>
           <p>Run mode executes the do-files with instrumentation around every join, so the map reports what matched, what share of each side took part, and which step removed the rows.</p>
           <div class="links"><a class="pill" href="https://github.com/ericabooth/mergemap-stata-public" target="_blank" rel="noopener">Code</a><a class="pill demo" href="galleries/mergemap/" target="_blank" rel="noopener">Full gallery &#8599;</a></div>
-          <div class="gx-full">Click the image for full size.</div>
+          <div class="gx-full">The picture shows the first two of three do-files. Click it for the whole map.</div>
         </div>
       </article>
       <article class="gx-slide" id="gx-s1" role="tabpanel" aria-label="mergemap">
         <a class="gx-shot" href="gallery/mergemap-mermaid.png" target="_blank" rel="noopener" title="Open the full-size image">
-          <img src="gallery/mergemap-mermaid.png" alt="The same pipeline drawn by mermaid: three labelled subgraphs, one per do-file, with arrows crossing between them and a blue-outlined node flagging an m:m merge that pairs rows by order within key." loading="lazy">
+          <img src="gallery/mergemap-mermaid.png" alt="The mergemap demo pipeline drawn by mermaid: three labelled subgraphs, one per do-file, with arrows crossing between them and a blue-outlined node flagging an m:m merge that pairs rows by order within key." loading="lazy">
         </a>
         <div class="gx-txt">
           <div class="gx-pkg">mergemap</div>
-          <h3>The same map as mermaid text</h3>
+          <h3>A map as mermaid text</h3>
           <p><code>draw, export(mermaid)</code> writes plain text naming the boxes and arrows. Paste that text into a README, a wiki or Quarto, and those pages render the diagram from it; to update the picture, re-export the text.</p>
           <div class="links"><a class="pill" href="https://github.com/ericabooth/mergemap-stata-public" target="_blank" rel="noopener">Code</a><a class="pill demo" href="galleries/mergemap/" target="_blank" rel="noopener">Full gallery &#8599;</a></div>
           <div class="gx-full">Click the image for full size.</div>
@@ -440,14 +443,14 @@
         <div class="gx-txt">
           <div class="gx-pkg">googlechart</div>
           <h3>Google Charts, written straight from a do-file</h3>
-          <p>One Stata do-file wrote every chart on the demo page into a self-contained HTML file, tooltips and export menu included.</p>
+          <p>One Stata do-file wrote every chart on the demo page, each as one HTML file with tooltips and an export menu. The pages load Google Charts when they open, so they need internet access.</p>
           <div class="links"><a class="pill" href="https://github.com/ericabooth/googlechart-stata-public" target="_blank" rel="noopener">Code</a><a class="pill demo" href="https://ericabooth.github.io/GoogleChart_Example_Site/" target="_blank" rel="noopener">Live demo &#8599;</a></div>
           <div class="gx-full">Click the image for full size.</div>
         </div>
       </article>
       <article class="gx-slide" id="gx-s7" role="tabpanel" aria-label="webdoc2">
         <a class="gx-shot" href="gallery/webdoc2-report.png" target="_blank" rel="noopener" title="Open the full-size image">
-          <img src="gallery/webdoc2-report.png" alt="A webdoc2 report page for BCBS Texas negotiated price transparency: a navy navbar with numbered sections, a title, a Start here block, and a colour-coded list of the pipeline stages, each a Stata do-file." loading="lazy">
+          <img src="gallery/webdoc2-report.png" alt="A webdoc2 report page for BCBS Texas negotiated price transparency: a navy navbar with numbered sections, a title, a Start here block, and a list of the pipeline stages, each a Stata do-file." loading="lazy">
         </a>
         <div class="gx-txt">
           <div class="gx-pkg">webdoc2</div>
@@ -471,7 +474,7 @@
       </article>
       <article class="gx-slide" id="gx-s9" role="tabpanel" aria-label="tablepngs">
         <a class="gx-shot" href="gallery/tablepngs-before-after.png" target="_blank" rel="noopener" title="Open the full-size image">
-          <img src="gallery/tablepngs-before-after.png" alt="Two pages side by side: the original PDF with live-text tables on the left under a blue banner, and the flattened PDF with the same tables as images on the right under an orange banner, laid out identically." loading="lazy">
+          <img src="gallery/tablepngs-before-after.png" alt="Two pages side by side: the original PDF with live-text tables on the left under a blue banner, and the flattened PDF with the same tables as images on the right under an orange banner, with the same layout." loading="lazy">
         </a>
         <div class="gx-txt">
           <div class="gx-pkg">tablepngs</div>
@@ -498,41 +501,41 @@
 
     <div class="card wip" data-c="wip">
       <h3>Works in progress &amp; local utilities</h3>
-      <p class="sol">Fun experiments and personal Stata scripts that live in my adopath but aren't packaged on GitHub or SSC. Browse them in a shared Google Drive folder; in Stata, type <code>which <em>cmd</em></code> to see any command's syntax.</p>
+      <p class="sol">Fun experiments and personal Stata scripts that I keep in my adopath and have not packaged for GitHub or SSC. Browse them in a shared Google Drive folder; in Stata, type <code>which <em>cmd</em></code> to see any command's syntax.</p>
       <div class="wipgrid">
         <a class="wipcard" href="https://drive.google.com/drive/folders/15Ak5pKCxmXntJM7wwXScGQi_TvEL0Mn3?usp=sharing" target="_blank" rel="noopener">
           <img src="thumbs/blackjack.png" alt="blackjack.ado click-to-play menu in the Stata Results window" loading="lazy">
-          <div class="wipcap"><b>blackjack.ado</b> &mdash; Stata 21, a <b>click-to-play</b> blackjack game in the Results window: deal, then click <b>[Hit]/[Stand]/[Double]/[Surrender]</b> (or type them). Shuffled shoe, insurance, 3:2 blackjacks, optional strategy hints.</div>
+          <div class="wipcap"><b>blackjack.ado</b>: Stata 21, a <b>click-to-play</b> blackjack game in the Results window: deal, then click <b>[Hit]</b>, <b>[Stand]</b>, <b>[Double]</b>, or <b>[Surrender]</b> (or type them). Shuffled shoe, insurance, 3:2 blackjacks, optional strategy hints.</div>
         </a>
         <a class="wipcard" href="https://drive.google.com/drive/folders/15Ak5pKCxmXntJM7wwXScGQi_TvEL0Mn3?usp=sharing" target="_blank" rel="noopener">
           <img src="thumbs/itunes.png" alt="itunes.ado Apple Music control panel" loading="lazy">
-          <div class="wipcap"><b>itunes.ado</b> &mdash; drive Apple Music (or legacy iTunes) from Stata: a clickable play / pause / skip / shuffle / volume panel.</div>
+          <div class="wipcap"><b>itunes.ado</b>: drive Apple Music (or legacy iTunes) from Stata: a clickable play / pause / skip / shuffle / volume panel.</div>
         </a>
         <a class="wipcard" href="https://drive.google.com/drive/folders/15Ak5pKCxmXntJM7wwXScGQi_TvEL0Mn3?usp=sharing" target="_blank" rel="noopener">
-          <img src="thumbs/est_pi.jpg" alt="est_pi.ado Monte Carlo estimate of pi" loading="lazy">
-          <div class="wipcap"><b>est_pi.ado</b> &mdash; estimate &pi; by Monte Carlo: scatter random points in a square and count the share landing inside the circle.</div>
+          <img class="whole" src="thumbs/est_pi.jpg" alt="est_pi.ado Monte Carlo estimate of pi" loading="lazy">
+          <div class="wipcap"><b>est_pi.ado</b>: estimate &pi; by Monte Carlo: scatter random points in a square and count the share that falls inside the circle.</div>
         </a>
         <a class="wipcard" href="https://drive.google.com/drive/folders/15Ak5pKCxmXntJM7wwXScGQi_TvEL0Mn3?usp=sharing" target="_blank" rel="noopener">
-          <img src="thumbs/addbarpct.png" alt="addbarpct.ado percent labels on a bar chart" loading="lazy">
-          <div class="wipcap"><b>addbarpct.ado</b> &mdash; stamp every bar of a <code>graph bar/hbar</code> with its mean as a % label (and n), honoring by() and over().</div>
+          <img class="whole" src="thumbs/addbarpct.png" alt="addbarpct.ado percent labels on a bar chart" loading="lazy">
+          <div class="wipcap"><b>addbarpct.ado</b>: stamp every bar of a <code>graph bar/hbar</code> with its mean as a % label (and n), honoring by() and over().</div>
         </a>
         <a class="wipcard" href="https://drive.google.com/drive/folders/15Ak5pKCxmXntJM7wwXScGQi_TvEL0Mn3?usp=sharing" target="_blank" rel="noopener">
           <img src="thumbs/countdown.png" alt="countdown.ado deadline timer in the Results window" loading="lazy">
-          <div class="wipcap"><b>countdown.ado</b> &mdash; a live deadline timer in the Results window: counts the minutes down to a target date-time.</div>
+          <div class="wipcap"><b>countdown.ado</b>: a live deadline timer in the Results window: counts the minutes down to a target date-time.</div>
         </a>
         <a class="wipcard" href="https://drive.google.com/drive/folders/15Ak5pKCxmXntJM7wwXScGQi_TvEL0Mn3?usp=sharing" target="_blank" rel="noopener">
           <img src="thumbs/google.png" alt="google.ado web search results inside the Stata Results window" loading="lazy">
-          <div class="wipcap"><b>google.ado</b> &mdash; search the web from Stata: top results land right in the Results window as clickable links (official Google API, or DuckDuckGo/Bing with zero setup), plus an AI-Overview-free browser mode.</div>
+          <div class="wipcap"><b>google.ado</b>: search the web from Stata: the top results appear in the Results window as clickable links (official Google API, or DuckDuckGo/Bing without any setup), plus an AI-Overview-free browser mode.</div>
         </a>
       </div>
       <div class="lbl">More local utilities</div>
       <ul class="wiplist">
-        <li><a href="https://drive.google.com/drive/folders/15Ak5pKCxmXntJM7wwXScGQi_TvEL0Mn3?usp=sharing" target="_blank" rel="noopener">cls</a> &mdash; clears the Stata Results window; the <code>logo</code> option reprints the Stata banner.</li>
-        <li><a href="https://drive.google.com/drive/folders/15Ak5pKCxmXntJM7wwXScGQi_TvEL0Mn3?usp=sharing" target="_blank" rel="noopener">cdropmiss</a> &mdash; drops variables (or, with <code>obs</code>, observations) whose share of missing values passes a threshold.</li>
-        <li><a href="https://drive.google.com/drive/folders/15Ak5pKCxmXntJM7wwXScGQi_TvEL0Mn3?usp=sharing" target="_blank" rel="noopener">edrop</a> &mdash; an extended drop / keep that returns counts, can target temporary variables, and matches names exactly.</li>
-        <li><a href="https://drive.google.com/drive/folders/15Ak5pKCxmXntJM7wwXScGQi_TvEL0Mn3?usp=sharing" target="_blank" rel="noopener">typeset</a> &mdash; compiles a LaTeX <code>.tex</code> file to a PDF straight from Stata (macOS or Windows).</li>
-        <li><a href="https://drive.google.com/drive/folders/15Ak5pKCxmXntJM7wwXScGQi_TvEL0Mn3?usp=sharing" target="_blank" rel="noopener">constants2chars</a> &mdash; stashes constant-valued variables as dataset characteristics to slim a file down.</li>
-        <li><a href="https://drive.google.com/drive/folders/15Ak5pKCxmXntJM7wwXScGQi_TvEL0Mn3?usp=sharing" target="_blank" rel="noopener">chars2constants</a> &mdash; rebuilds those variables back from the stored characteristics (the companion to constants2chars).</li>
+        <li><a href="https://drive.google.com/drive/folders/15Ak5pKCxmXntJM7wwXScGQi_TvEL0Mn3?usp=sharing" target="_blank" rel="noopener">cls</a>: clears the Stata Results window; the <code>logo</code> option reprints the Stata banner.</li>
+        <li><a href="https://drive.google.com/drive/folders/15Ak5pKCxmXntJM7wwXScGQi_TvEL0Mn3?usp=sharing" target="_blank" rel="noopener">cdropmiss</a>: drops variables (or, with <code>obs</code>, observations) whose share of missing values passes a threshold.</li>
+        <li><a href="https://drive.google.com/drive/folders/15Ak5pKCxmXntJM7wwXScGQi_TvEL0Mn3?usp=sharing" target="_blank" rel="noopener">edrop</a>: an extended drop / keep that returns counts, can target temporary variables, and matches names exactly.</li>
+        <li><a href="https://drive.google.com/drive/folders/15Ak5pKCxmXntJM7wwXScGQi_TvEL0Mn3?usp=sharing" target="_blank" rel="noopener">typeset</a>: compiles a LaTeX <code>.tex</code> file to a PDF straight from Stata (macOS or Windows).</li>
+        <li><a href="https://drive.google.com/drive/folders/15Ak5pKCxmXntJM7wwXScGQi_TvEL0Mn3?usp=sharing" target="_blank" rel="noopener">constants2chars</a>: stores constant-valued variables as dataset characteristics to make a file smaller.</li>
+        <li><a href="https://drive.google.com/drive/folders/15Ak5pKCxmXntJM7wwXScGQi_TvEL0Mn3?usp=sharing" target="_blank" rel="noopener">chars2constants</a>: rebuilds those variables back from the stored characteristics (the companion to constants2chars).</li>
       </ul>
       <div class="links" style="margin-top:12px">
         <a class="pill demo" href="https://drive.google.com/drive/folders/15Ak5pKCxmXntJM7wwXScGQi_TvEL0Mn3?usp=sharing" target="_blank" rel="noopener">Open the Drive folder &#8599;</a>
@@ -540,7 +543,7 @@
     </div>
   </div>
 
-  <div class="noresults" id="eab-nr">No tools match that search &mdash; try a shorter term, or clear the box.</div>
+  <div class="noresults" id="eab-nr">No tools match that search. Try a shorter term, or clear the box.</div>
 
   <p class="foot">The source code is at
     <a href="https://github.com/ericabooth" target="_blank" rel="noopener">github.com/ericabooth &#8594;</a>,
